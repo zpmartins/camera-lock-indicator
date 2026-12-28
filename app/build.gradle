@@ -1,0 +1,35 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "app.cameralock.indicator"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "app.cameralock.indicator"
+        minSdk 31 // The system "Camera access" switch was added in Android 12.
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        // Every build must be signed with the same key to install over the last one. The key is
+        // not in the repository. Without it, Gradle signs with this computer's own debug key.
+        def key = file("debug.keystore")
+        if (key.exists()) {
+            debug {
+                storeFile key
+                storePassword "android"
+                keyAlias "androiddebugkey"
+                keyPassword "android"
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
