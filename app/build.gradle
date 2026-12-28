@@ -28,6 +28,13 @@ android {
         }
     }
 
+    buildTypes {
+        release {
+            // Same key as the debug build, so either one installs over the other.
+            signingConfig signingConfigs.debug
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17

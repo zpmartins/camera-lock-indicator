@@ -11,7 +11,8 @@ Shows an icon in the Android status bar while the system **Camera access** switc
 - Android 12 only: because of a bug in Android 12 itself, the state can be wrong right after a
   reboot until the camera switch is used once.
 
-Build: `gradle assembleDebug`. The APK is written to `app/build/outputs/apk/debug/`.
+Build: `gradle assembleRelease`. The APK is written to `app/build/outputs/apk/release/`.
+For a debuggable build, use `gradle assembleDebug`.
 
 ## Signing key
 
