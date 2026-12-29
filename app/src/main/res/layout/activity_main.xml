@@ -125,5 +125,25 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/step_monitor_button" />
         </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/step_tile"
+            style="@style/Card">
+
+            <TextView
+                style="@style/Heading"
+                android:text="@string/step_tile_title" />
+
+            <TextView
+                style="@style/Body"
+                android:text="@string/step_tile_text" />
+
+            <Button
+                android:id="@+id/add_tile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/step_tile_button" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

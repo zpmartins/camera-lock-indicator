@@ -5,7 +5,9 @@ import android.app.Activity;
 import android.app.AppOpsManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.StatusBarManager;
 import android.content.Intent;
+import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -40,6 +42,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.allow_background).setOnClickListener(view -> allowBackground());
         findViewById(R.id.hide_monitor).setOnClickListener(
                 view -> openChannelSettings(IndicatorService.CHANNEL_MONITOR));
+        findViewById(R.id.add_tile).setOnClickListener(view -> addTile());
 
         if (savedInstanceState == null) {
             // Asks only for what isn't already granted or permanently refused.
@@ -96,6 +99,10 @@ public class MainActivity extends Activity {
         findViewById(R.id.step_monitor).setVisibility(
                 enabled && canShow && isChannelOn(IndicatorService.CHANNEL_MONITOR)
                         ? View.VISIBLE : View.GONE);
+        // Before Android 13 an app can't ask, but the button can be added by editing the panel.
+        findViewById(R.id.step_tile).setVisibility(
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                        && !CameraTileService.isAdded(this) ? View.VISIBLE : View.GONE);
     }
 
     private boolean canShowIcon() {
@@ -122,6 +129,23 @@ public class MainActivity extends Activity {
     private void allowBackground() {
         startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
                 Uri.fromParts("package", getPackageName(), null)));
+    }
+
+    private void addTile() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return;
+        }
+        getSystemService(StatusBarManager.class).requestAddTileService(
+                CameraTileService.component(this), getString(R.string.tile_label),
+                Icon.createWithResource(this, R.drawable.ic_camera), getMainExecutor(),
+                result -> {
+                    if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED
+                            || result
+                            == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
+                        CameraTileService.setAdded(this, true);
+                        render();
+                    }
+                });
     }
 
     private void openAppSettings() {

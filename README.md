@@ -9,6 +9,9 @@ no icon while the camera is locked. Needs Android 12 or later.
 - It starts by itself when the device boots, before the first screen unlock, and after an app
   update. It then stays running as a foreground service. Allow it to run without battery limits
   when the app asks, so that the device doesn't stop it.
+- It also has a Quick Settings button, "Camera", that is lit while the camera is unlocked. Add it
+  from the app, or by editing the Quick Settings panel. Tapping it opens the privacy settings,
+  because Android doesn't let normal apps change the switch.
 - It is a normal app, not a system app. Android only treats apps in the device's own system image
   as system apps, which needs root or a custom system image. "Force stop" in Settings stops it
   until the app is opened again.

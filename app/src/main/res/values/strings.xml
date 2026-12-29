@@ -29,4 +29,11 @@
     <string name="step_monitor_title">Hide the background icon</string>
     <string name="step_monitor_text">Android also shows a small dot while this app is watching. Turn off “Background monitor” to hide it, so that you only see an icon when the camera is unlocked.</string>
     <string name="step_monitor_button">Turn it off</string>
+    <string name="tile_label">Camera</string>
+    <string name="tile_unlocked">Unlocked</string>
+    <string name="tile_locked">Locked</string>
+    <string name="tile_unknown">Open the app</string>
+    <string name="step_tile_title">Add a Quick Settings button</string>
+    <string name="step_tile_text">A button next to Wi-Fi and Bluetooth that is lit while the camera is unlocked. Tap it to open the privacy settings. If “Add button” does nothing, open Quick Settings, tap the pencil and drag “Camera” in.</string>
+    <string name="step_tile_button">Add button</string>
 </resources>
