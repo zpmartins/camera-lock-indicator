@@ -14,11 +14,14 @@ Shows an icon in the Android status bar while the system **Camera access** switc
 Build: `gradle assembleRelease`. The APK is written to `app/build/outputs/apk/release/`.
 For a debuggable build, use `gradle assembleDebug`.
 
-## Signing key
+## Signing keys
 
 Android only installs an update over the current app if both are signed with the same key. The
-key is not in this repository. To build an update for a device that already has the app, copy
-the original `debug.keystore` into `app/` first. Git ignores it there.
+keys are not in this repository.
 
-Without that file the build still works, but it is signed with your computer's own debug key. To
-install it, uninstall the existing app first.
+To build an update for a published version, copy `release.keystore` and `release.properties` into
+`app/` first. Git ignores them there. Without them, `gradle assembleRelease` still works but signs
+with the debug key, and the result only installs after the published app is uninstalled.
+
+`release.properties` holds `storePassword`, `keyAlias` and `keyPassword`. Keep a backup of both
+files: if the key is lost, no update can be installed over the published app.
