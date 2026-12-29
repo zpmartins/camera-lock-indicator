@@ -15,8 +15,8 @@ android {
     }
 
     signingConfigs {
-        // Every build must be signed with the same key to install over the last one. The key is
-        // not in the repository. Without it, Gradle signs with this computer's own debug key.
+        // Debug builds only. The key is not in the repository. Without it, Gradle signs with this
+        // computer's own debug key.
         def key = file("debug.keystore")
         if (key.exists()) {
             debug {
@@ -26,12 +26,24 @@ android {
                 keyPassword "android"
             }
         }
+        // Published builds use their own private key. It is not in the repository either.
+        def releaseKey = file("release.keystore")
+        if (releaseKey.exists()) {
+            def props = new Properties()
+            file("release.properties").withInputStream { props.load(it) }
+            release {
+                storeFile releaseKey
+                storePassword props.storePassword
+                keyAlias props.keyAlias
+                keyPassword props.keyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
-            // Same key as the debug build, so either one installs over the other.
-            signingConfig signingConfigs.debug
+            // Without the release key the build still works, but can't update a published version.
+            signingConfig signingConfigs.findByName("release") ?: signingConfigs.debug
         }
     }
 
