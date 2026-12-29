@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Unlock Indicator</string>
+    <string name="app_name">Camera Unlock Indicator</string>
     <string name="channel_unlocked">Camera unlocked icon</string>
     <string name="channel_unlocked_description">The status bar icon shown while camera access is on. Keep this on.</string>
     <string name="channel_monitor">Background monitor</string>

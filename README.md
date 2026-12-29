@@ -1,4 +1,4 @@
-# Unlock Indicator
+# Camera Unlock Indicator
 
 Shows an icon in the Android status bar while the system **Camera access** switch
 (Quick Settings, or Settings > Privacy) is on, so you can see that the camera is unlocked. There is
