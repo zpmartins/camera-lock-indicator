@@ -1,11 +1,17 @@
-# Camera Lock Indicator
+# Unlock Indicator
 
 Shows an icon in the Android status bar while the system **Camera access** switch
-(Quick Settings, or Settings > Privacy) is off. Needs Android 12 or later.
+(Quick Settings, or Settings > Privacy) is on, so you can see that the camera is unlocked. There is
+no icon while the camera is locked. Needs Android 12 or later.
 
 - It needs the camera permission to read the switch, but never opens the camera.
   `CameraLock.java` explains why.
-- It starts again after a reboot or an app update.
+- It starts by itself when the device boots, before the first screen unlock, and after an app
+  update. It then stays running as a foreground service. Allow it to run without battery limits
+  when the app asks, so that the device doesn't stop it.
+- It is a normal app, not a system app. Android only treats apps in the device's own system image
+  as system apps, which needs root or a custom system image. "Force stop" in Settings stops it
+  until the app is opened again.
 - Android requires a second, permanent notification for an app that keeps watching in the
   background. Turn off the "Background monitor" notification category to hide it.
 - Android 12 only: because of a bug in Android 12 itself, the state can be wrong right after a

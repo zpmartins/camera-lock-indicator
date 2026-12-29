@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.ImageView;
@@ -36,6 +37,7 @@ public class MainActivity extends Activity {
                 view -> startActivity(new Intent(Settings.ACTION_PRIVACY_SETTINGS)));
         findViewById(R.id.allow_camera).setOnClickListener(view -> allowCamera());
         findViewById(R.id.allow_notifications).setOnClickListener(view -> openAppSettings());
+        findViewById(R.id.allow_background).setOnClickListener(view -> allowBackground());
         findViewById(R.id.hide_monitor).setOnClickListener(
                 view -> openChannelSettings(IndicatorService.CHANNEL_MONITOR));
 
@@ -84,17 +86,21 @@ public class MainActivity extends Activity {
         findViewById(R.id.step_camera).setVisibility(hasPermission ? View.GONE : View.VISIBLE);
 
         boolean enabled = IndicatorService.isEnabled(this);
-        boolean canShow = canShowLockedIcon();
+        boolean canShow = canShowIcon();
         findViewById(R.id.step_notifications).setVisibility(
                 enabled && !canShow ? View.VISIBLE : View.GONE);
+        findViewById(R.id.step_background).setVisibility(
+                enabled && !getSystemService(PowerManager.class)
+                        .isIgnoringBatteryOptimizations(getPackageName())
+                        ? View.VISIBLE : View.GONE);
         findViewById(R.id.step_monitor).setVisibility(
                 enabled && canShow && isChannelOn(IndicatorService.CHANNEL_MONITOR)
                         ? View.VISIBLE : View.GONE);
     }
 
-    private boolean canShowLockedIcon() {
+    private boolean canShowIcon() {
         return getSystemService(NotificationManager.class).areNotificationsEnabled()
-                && isChannelOn(IndicatorService.CHANNEL_LOCKED);
+                && isChannelOn(IndicatorService.CHANNEL_UNLOCKED);
     }
 
     private boolean isChannelOn(String id) {
@@ -111,6 +117,11 @@ public class MainActivity extends Activity {
             startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.fromParts("package", getPackageName(), null)));
         }
+    }
+
+    private void allowBackground() {
+        startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                Uri.fromParts("package", getPackageName(), null)));
     }
 
     private void openAppSettings() {
