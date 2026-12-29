@@ -87,6 +87,26 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/step_background"
+            style="@style/Card">
+
+            <TextView
+                style="@style/Heading"
+                android:text="@string/step_background_title" />
+
+            <TextView
+                style="@style/Body"
+                android:text="@string/step_background_text" />
+
+            <Button
+                android:id="@+id/allow_background"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/step_background_button" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/step_monitor"
             style="@style/Card">
 

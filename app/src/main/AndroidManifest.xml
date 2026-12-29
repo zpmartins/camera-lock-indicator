@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -32,17 +33,21 @@
 
         <service
             android:name=".IndicatorService"
+            android:directBootAware="true"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Watches the system Camera access switch and shows a status bar icon while the camera is blocked." />
+                android:value="Watches the system Camera access switch and shows a status bar icon while the camera can be used." />
         </service>
 
         <receiver
             android:name=".StartReceiver"
+            android:directBootAware="true"
             android:exported="false">
             <intent-filter>
+                <!-- Sent before the first screen unlock, so the icon is already on the lock screen. -->
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>

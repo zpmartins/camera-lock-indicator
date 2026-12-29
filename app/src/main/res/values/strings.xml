@@ -1,29 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Camera Lock Indicator</string>
-    <string name="channel_locked">Camera locked icon</string>
-    <string name="channel_locked_description">The status bar icon shown while camera access is off. Keep this on.</string>
+    <string name="app_name">Camera Unlock Indicator</string>
+    <string name="channel_unlocked">Camera unlocked icon</string>
+    <string name="channel_unlocked_description">The status bar icon shown while camera access is on. Keep this on.</string>
     <string name="channel_monitor">Background monitor</string>
     <string name="channel_monitor_description">Android shows this while the app is watching the camera switch. You can turn it off, and the app keeps working.</string>
-    <string name="locked_title">Camera access is locked</string>
-    <string name="locked_text">No app can use the camera. Tap to open privacy settings.</string>
+    <string name="unlocked_title">Camera is unlocked</string>
+    <string name="unlocked_text">Apps with permission can use the camera. Tap to open privacy settings.</string>
     <string name="monitor_title">Watching camera access</string>
     <string name="monitor_text">You can turn off this notification. Tap to see how.</string>
     <string name="state_locked">Camera access is locked</string>
-    <string name="state_unlocked">Camera access is on</string>
-    <string name="state_unsupported">This device has no system switch for camera access, so there is nothing to show.</string>
+    <string name="state_unlocked">Camera access is unlocked</string>
+    <string name="state_unsupported">This device has no system switch for camera access, so the camera is always unlocked.</string>
     <string name="state_unknown">Can\'t tell yet. The camera permission is needed.</string>
     <string name="permission_title">Can\'t check camera access</string>
     <string name="permission_text">Tap to allow the camera permission again.</string>
     <string name="step_camera_title">Allow the camera permission</string>
-    <string name="step_camera_text">Android only tells an app that camera access is locked if the app has the camera permission. This app never opens the camera.</string>
+    <string name="step_camera_text">Android only tells an app whether camera access is unlocked if the app has the camera permission. This app never opens the camera.</string>
     <string name="step_camera_button">Allow</string>
-    <string name="enable">Show icon when the camera is locked</string>
+    <string name="enable">Show icon when the camera is unlocked</string>
     <string name="open_privacy">Open privacy settings</string>
     <string name="step_notifications_title">Allow notifications</string>
-    <string name="step_notifications_text">The status bar icon is a notification, so it can\'t appear until notifications are allowed and “Camera locked icon” is on.</string>
+    <string name="step_notifications_text">The status bar icon is a notification, so it can\'t appear until notifications are allowed and “Camera unlocked icon” is on.</string>
     <string name="step_notifications_button">Allow notifications</string>
+    <string name="step_background_title">Keep it running</string>
+    <string name="step_background_text">Let this app run without battery limits, so that the tablet doesn\'t stop it in the background.</string>
+    <string name="step_background_button">Allow</string>
     <string name="step_monitor_title">Hide the background icon</string>
-    <string name="step_monitor_text">Android also shows a small dot while this app is watching. Turn off “Background monitor” to hide it, so that you only see an icon when the camera is locked.</string>
+    <string name="step_monitor_text">Android also shows a small dot while this app is watching. Turn off “Background monitor” to hide it, so that you only see an icon when the camera is unlocked.</string>
     <string name="step_monitor_button">Turn it off</string>
 </resources>
